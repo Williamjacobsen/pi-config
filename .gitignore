@@ -1,2 +1,5 @@
 # Local credentials; never commit.
 agent/auth.json
+
+# Conversation history can contain project context and sensitive information.
+agent/sessions/
