@@ -4,8 +4,7 @@ export default function planningMode(pi: ExtensionContext) {
   let toolsDisabled = false;
 
   // Register a slash command: /plan
-  pi.registerCommand({
-    name: "plan",
+  pi.registerCommand("plan", {
     description: "Toggle planning mode (tools off/on)",
     handler: async (_args, ctx) => {
       toolsDisabled = !toolsDisabled;
