@@ -1,7 +1,7 @@
 ---
 name: scout
 description: Quickly explores a codebase and returns concise, relevant findings
-model: openai-codex/gpt-5.6-luna:low
+model: openai-codex/gpt-6-luna:low
 tools: read, grep, find, ls, bash
 ---
 
