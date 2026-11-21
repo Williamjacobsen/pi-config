@@ -1,0 +1,21 @@
+#!/bin/sh
+# Run Pi's MCP client against a persistent, dedicated Chrome, not a personal browser.
+set -eu
+umask 077
+profile="$HOME/.pi/browser-profiles/pi-review"
+mkdir -p "$profile"
+endpoint() {
+  [ -r "$profile/DevToolsActivePort" ] || return 1
+  port=$(head -n 1 "$profile/DevToolsActivePort")
+  case "$port" in ''|*[!0-9]*) return 1;; esac
+  url="http://127.0.0.1:$port"
+  path=$(tail -n 1 "$profile/DevToolsActivePort")
+  case "$path" in /devtools/browser/*) ;; *) return 1;; esac
+  curl --noproxy '*' -fsS --max-time 1 "$url/json/version" 2>/dev/null | grep -Fq "ws://127.0.0.1:$port$path\""
+}
+if ! endpoint; then
+  /usr/bin/open -gna 'Google Chrome' --args "--user-data-dir=$profile" --remote-debugging-address=127.0.0.1 --remote-debugging-port=0 --no-first-run --no-default-browser-check about:blank
+  i=0
+  until endpoint; do i=$((i+1)); [ "$i" -lt 80 ] || { echo 'Dedicated Pi Chrome failed to start.' >&2; exit 1; }; sleep 0.25; done
+fi
+exec /opt/homebrew/bin/npx -y chrome-devtools-mcp@latest "--browserUrl=$url" --no-usage-statistics --no-performance-crux

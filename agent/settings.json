@@ -1,8 +1,14 @@
 {
-  "lastChangelogVersion": "0.85.1",
+  "lastChangelogVersion": "1.4.0",
   "defaultProvider": "openai-codex",
-  "defaultModel": "gpt-6-sol",
+  "defaultModel": "gpt-6.2-astra",
   "defaultThinkingLevel": "medium",
   "theme": "dark",
-  "hideThinkingBlock": false
+  "hideThinkingBlock": false,
+  "packages": [
+    "npm:pi-mcp-adapter"
+  ],
+  "extensions": [
+    "-builtin:mcp"
+  ]
 }
